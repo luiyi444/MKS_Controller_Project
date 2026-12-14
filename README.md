@@ -137,6 +137,7 @@ Columnas:
 
 - El DAC del ESP32 está limitado a 3,3 V, por lo que el rango máximo de consigna depende de la capacidad configurada (ver tabla anterior).
 - La lectura analógica usa GPIO 34 (ADC1), con atenuación de 11 dB, `analogReadMilliVolts` y promedio continuo de muestras sin bloquear el bucle.
+- La señal del MKS entra por un divisor 10k/20k con filtro RC de 100 nF (factor 1,5). Si cambias el divisor, ajusta `DIVIDER_RATIO` en el firmware.
 - El muestreo del ADC es no bloqueante, de modo que el servidor WiFi/TCP permanece siempre atento a los comandos.
 - El firmware tara el cero automáticamente con la válvula cerrada al arrancar. El valor de cero no se guarda en memoria; se recalcula en cada reinicio o al enviar `T`.
 - La capacidad, el factor de gas y la corrección de span se guardan en NVS.

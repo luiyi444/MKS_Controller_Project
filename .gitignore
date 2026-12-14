@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Registros generados por la aplicacion
+logs/
+
+# Sistema operativo
+Thumbs.db
+.DS_Store

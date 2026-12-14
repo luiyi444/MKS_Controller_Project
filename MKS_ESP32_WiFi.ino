@@ -16,13 +16,13 @@ IPAddress STATIC_SUBNET(255, 255, 255, 0);
 IPAddress STATIC_DNS(8, 8, 8, 8);
 
 // --- ASIGNACIÓN DE PINES ---
-const int READ_PIN = 34;        // GPIO 34: Entrada analógica (Divisor 10k/18k desde Pin 2 MKS)
+const int READ_PIN = 34;        // GPIO 34: Entrada analógica (Divisor 10k/20k + RC 100nF desde Pin 2 MKS)
 const int DAC_PIN = 25;         // GPIO 25: Salida Set Point analógica (Directo a Pin 8 MKS)
 const int VALVE_CLOSE_PIN = 26; // GPIO 26: Control de cierre forzado (Directo a Pin 3 MKS)
 
 // --- HARDWARE ANALÓGICO ---
 const bool USA_DIVISOR = true;
-const float DIVIDER_RATIO = 28.0 / 18.0; // Factor del divisor (10k / 18k = 1.555)
+const float DIVIDER_RATIO = 1.5;         // Factor del divisor ((10k + 20k) / 20k = 1.5)
 const float MKS_FS_V = 5.0;              // Fondo de escala de la señal MKS (0-5 V)
 const float DAC_FS_V = 3.3;              // Fondo de escala del DAC del ESP32
 
